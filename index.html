@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SPIKE — The Art of Volleyball</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:   #f5ede0;
+      --cream:  #fdf8f2;
+      --navy:   #0d1b2e;
+      --blue:   #1a3a5c;
+      --gold:   #e8a020;
+      --orange: #d95f30;
+      --white:  #ffffff;
+      --text:   #1a1a1a;
+      --muted:  #6b6456;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─────────────────────────────────── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .header-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .court-line {
+      position: absolute;
+      background: rgba(232,160,32,.18);
+    }
+    .court-line.h { height: 1px; width: 100%; top: 50%; }
+    .court-line.v { width: 1px; height: 100%; left: 50%; }
+    .court-line.c {
+      width: 180px; height: 180px;
+      border: 1px solid rgba(232,160,32,.18);
+      border-radius: 50%;
+      background: none;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+    }
+
+    .ball-deco {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .08;
+      background: radial-gradient(circle at 35% 35%, var(--gold), var(--orange));
+    }
+    .ball-deco.b1 { width: 420px; height: 420px; top: -100px; right: -80px; }
+    .ball-deco.b2 { width: 200px; height: 200px; bottom: 80px; left: 5%; opacity:.05; }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 14vw, 180px);
+      line-height: .92;
+      color: var(--white);
+      letter-spacing: .01em;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .header-desc {
+      max-width: 480px;
+      margin-top: 32px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.6);
+      font-weight: 300;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 44px;
+      padding: 14px 32px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .header-cta:hover { background: var(--orange); transform: translateY(-2px); }
+    .header-cta svg { transition: transform .2s; }
+    .header-cta:hover svg { transform: translateX(4px); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.3);
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .scroll-hint .line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,.3));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity:.3; transform: scaleY(1); }
+      50%      { opacity:.8; transform: scaleY(1.1); }
+    }
+
+    /* ─── NAV ────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(232,160,32,.2);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: .05em;
+    }
+
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── SECTION COMMONS ────────────────────────── */
+    section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6vw, 80px);
+      line-height: 1;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+
+    /* ─── DIVIDER ─────────────────────────────────── */
+    .full-divider {
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy), var(--blue), var(--gold), var(--orange));
+    }
+
+    /* ─── SECTION 1: HISTORY ─────────────────────── */
+    #history { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+    #history .text-col p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .history-visual {
+      position: relative;
+      height: 420px;
+    }
+
+    .stat-card {
+      position: absolute;
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px 28px;
+      border-left: 4px solid var(--gold);
+    }
+    .stat-card .num {
+      font-family: var(--font-display);
+      font-size: 3.6rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+    .stat-card .label {
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      margin-top: 4px;
+    }
+    .stat-card.c1 { top: 0; left: 0; }
+    .stat-card.c2 { top: 120px; right: 0; }
+    .stat-card.c3 { bottom: 0; left: 60px; }
+
+    /* ─── SECTION 2: POSITIONS ───────────────────── */
+    #positions { background: var(--navy); max-width: 100%; padding: 100px 40px; }
+    #positions > .inner { max-width: 1100px; margin: 0 auto; }
+    #positions h2 { color: var(--white); }
+    #positions .section-tag { color: var(--gold); }
+
+    .positions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 48px;
+    }
+
+    .pos-card {
+      background: rgba(255,255,255,.04);
+      padding: 36px 28px;
+      border-top: 3px solid transparent;
+      cursor: pointer;
+      transition: background .25s, border-color .25s, transform .2s;
+    }
+    .pos-card:hover, .pos-card.active {
+      background: rgba(232,160,32,.1);
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .pos-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .pos-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--white);
+      letter-spacing: .04em;
+      margin-bottom: 10px;
+    }
+
+    .pos-card p {
+      font-size: .88rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,.5);
+    }
+
+    .pos-detail {
+      margin-top: 32px;
+      padding: 28px 32px;
+      background: rgba(232,160,32,.08);
+      border-left: 3px solid var(--gold);
+      color: rgba(255,255,255,.75);
+      font-size: .95rem;
+      line-height: 1.7;
+      display: none;
+      animation: fadeIn .3s ease;
+    }
+    .pos-detail.visible { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: none; } }
+
+    /* ─── SECTION 3: RULES QUIZ ──────────────────── */
+    #rules { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+    #rules .text-col p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .rules-list {
+      list-style: none;
+      margin-top: 4px;
+    }
+    .rules-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(0,0,0,.07);
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .rules-list li .num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold);
+      min-width: 28px;
+      line-height: 1.1;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--navy);
+      padding: 40px;
+      color: var(--white);
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .quiz-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: .04em;
+    }
+    .quiz-score {
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    .quiz-score span { color: var(--gold); font-weight: 700; }
+
+    .quiz-q {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 20px;
+      min-height: 48px;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+    .quiz-btn {
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 12px 18px;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .quiz-btn:hover:not(:disabled) {
+      background: rgba(232,160,32,.15);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+    .quiz-btn.correct { background: rgba(50,180,100,.2); border-color: #50b464; color: #7fde95; }
+    .quiz-btn.wrong   { background: rgba(220,60,60,.2);  border-color: #dc3c3c; color: #f08080; }
+    .quiz-btn:disabled { cursor: default; }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      min-height: 32px;
+      font-size: .88rem;
+      font-style: italic;
+      color: rgba(255,255,255,.5);
+    }
+
+    .quiz-next {
+      margin-top: 20px;
+      padding: 11px 28px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      display: none;
+      transition: background .2s;
+    }
+    .quiz-next:hover { background: var(--orange); }
+    .quiz-next.visible { display: inline-block; }
+
+    /* ─── SECTION 4: TECHNIQUES ──────────────────── */
+    #techniques { background: var(--sand); max-width: 100%; padding: 100px 40px; }
+    #techniques > .inner { max-width: 1100px; margin: 0 auto; }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .tech-card {
+      background: var(--white);
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--orange));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .tech-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.1); }
+    .tech-card:hover::before { transform: scaleX(1); }
+
+    .tech-card .icon { font-size: 2rem; margin-bottom: 16px; }
+    .tech-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .tech-card p { font-size: .87rem; line-height: 1.65; color: var(--muted); }
+
+    /* ─── COUNTER SECTION ────────────────────────── */
+    #counter-section { text-align: center; padding: 80px 40px; }
+    #counter-section h2 { margin-bottom: 10px; }
+    #counter-section .sub { color: var(--muted); margin-bottom: 44px; font-size: .95rem; }
+
+    .counter-ring {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 220px; height: 220px;
+      margin: 0 auto 32px;
+    }
+
+    .ring-svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: #e8e0d8; stroke-width: 8; }
+    .ring-fill {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 565;
+      stroke-dashoffset: 565;
+      transition: stroke-dashoffset .6s cubic-bezier(.4,0,.2,1);
+    }
+
+    .counter-display {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .counter-label {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .counter-controls { display: flex; gap: 16px; justify-content: center; }
+
+    .ctrl-btn {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+      background: transparent;
+      font-size: 1.6rem;
+      color: var(--navy);
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ctrl-btn:hover { background: var(--navy); color: var(--white); transform: scale(1.08); }
+
+    .reset-btn {
+      padding: 12px 28px;
+      border: 2px solid var(--orange);
+      background: transparent;
+      color: var(--orange);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .reset-btn:hover { background: var(--orange); color: var(--white); }
+
+    .win-msg {
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--orange);
+      letter-spacing: .04em;
+      min-height: 44px;
+      transition: opacity .3s;
+    }
+
+    /* ─── GAME SECTION ─────────────────────────── */
+    #game { background: var(--navy); color: var(--white); max-width: 100%; padding: 100px 40px; }
+    #game h2 { color: var(--white); }
+    #game .section-tag { color: var(--gold); }
+    .game-panel {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.12);
+    }
+    .game-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255,255,255,.8);
+      font-size: .95rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .game-status div { min-width: 120px; }
+    .court-game {
+      position: relative;
+      margin: 32px auto 0;
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(232,160,32,.08));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .court-game::before,
+    .court-game::after {
+      content: '';
+      position: absolute;
+      background: rgba(255,255,255,.18);
+    }
+    .court-game::before {
+      top: 50%;
+      left: 40px;
+      right: 40px;
+      height: 2px;
+      transform: translateY(-50%);
+    }
+    .court-game::after {
+      left: 50%;
+      top: 40px;
+      bottom: 40px;
+      width: 2px;
+      transform: translateX(-50%);
+    }
+    .target {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle, rgba(255,255,255,.95), rgba(232,160,32,.95));
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.9);
+      box-shadow: 0 0 26px rgba(232,160,32,.35);
+      cursor: pointer;
+      transition: transform .2s;
+      display: none;
+    }
+    .target:active { transform: scale(.95); }
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .game-copy {
+      margin-top: 20px;
+      text-align: center;
+      color: rgba(255,255,255,.7);
+      line-height: 1.75;
+    }
+    .game-result {
+      margin-top: 22px;
+      text-align: center;
+      font-size: .95rem;
+      color: rgba(255,255,255,.8);
+      min-height: 24px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 48px 40px;
+      text-align: center;
+    }
+    footer .logo { font-family: var(--font-display); font-size: 2.4rem; color: var(--gold); letter-spacing: .05em; margin-bottom: 12px; }
+    footer p { font-size: .82rem; color: rgba(255,255,255,.3); letter-spacing: .06em; }
+
+    /* ─── SCROLL REVEAL ──────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 768px) {
+      #history, #rules { grid-template-columns: 1fr; }
+      .positions-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+      .history-visual { height: 300px; }
+      nav { display: none; }
+    }
+    @media (max-width: 480px) {
+      .tech-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ══════════════════════ -->
+<header>
+  <div class="header-grid"></div>
+  <div class="court-line h"></div>
+  <div class="court-line v"></div>
+  <div class="court-line c"></div>
+  <div class="ball-deco b1"></div>
+  <div class="ball-deco b2"></div>
+
+  <div class="header-inner">
+    <p class="eyebrow">The Complete Guide</p>
+    <h1>VOLLEY<span>BALL</span></h1>
+    <p class="header-desc">
+      From sun-soaked beaches to Olympic arenas — explore the history, rules,
+      positions, and techniques of one of the world's most played sports.
+    </p>
+    <a href="#history" class="header-cta">
+      Explore the Game
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="line"></div>
+    Scroll
+  </div>
+</header>
+
+<!-- ═══════════════════ NAV ══════════════════════════ -->
+<nav>
+  <div class="nav-logo">SPIKE</div>
+  <div class="nav-links">
+    <a href="#history">History</a>
+    <a href="#positions">Positions</a>
+    <a href="#rules">Rules</a>
+    <a href="#techniques">Techniques</a>
+    <a href="#game">Game</a>
+    <a href="#counter-section">Score</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HISTORY ══════════════════════ -->
+<section id="history">
+  <div class="text-col reveal">
+    <span class="section-tag">Est. 1895</span>
+    <h2>A Sport Born From Ingenuity</h2>
+    <p>
+      Volleyball was invented in 1895 by William G. Morgan, a YMCA physical education
+      director in Holyoke, Massachusetts. Originally called "Mintonette," Morgan designed
+      the game as a less intense alternative to basketball, combining elements from
+      basketball, baseball, tennis, and handball.
+    </p>
+    <p>
+      The game spread rapidly across the globe, becoming an Olympic sport in 1964 at
+      the Tokyo Games. Beach volleyball followed in 1996 at the Atlanta Olympics. Today,
+      volleyball is governed by the FIVB (Fédération Internationale de Volleyball) and
+      boasts over a billion fans worldwide, making it one of the most-followed sports on Earth.
+    </p>
+    <p>
+      The modern game is a breathtaking blend of athleticism, strategy, and teamwork —
+      played by amateurs in backyards and professionals in sold-out arenas alike.
+    </p>
+  </div>
+
+  <div class="history-visual reveal">
+    <div class="stat-card c1">
+      <div class="num">1895</div>
+      <div class="label">Year Invented</div>
+    </div>
+    <div class="stat-card c2">
+      <div class="num">1B+</div>
+      <div class="label">Fans Worldwide</div>
+    </div>
+    <div class="stat-card c3">
+      <div class="num">220</div>
+      <div class="label">Member Nations (FIVB)</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ═══════════════════ POSITIONS ════════════════════ -->
+<div id="positions">
+  <div class="inner">
+    <span class="section-tag reveal">Roles on the Court</span>
+    <h2 class="reveal">Six Players, Six Positions</h2>
+
+    <div class="positions-grid reveal">
+      <div class="pos-card" data-pos="0">
+        <div class="pos-icon">🏋️</div>
+        <h3>Outside Hitter</h3>
+        <p>The primary attacker. Receives serve, attacks from the left side, and anchors the offence.</p>
+      </div>
+      <div class="pos-card" data-pos="1">
+        <div class="pos-icon">📐</div>
+        <h3>Setter</h3>
+        <p>The quarterback. Controls the tempo, sets the ball for attackers, and reads the defense.</p>
+      </div>
+      <div class="pos-card" data-pos="2">
+        <div class="pos-icon">🛡️</div>
+        <h3>Libero</h3>
+        <p>Defensive specialist in a contrasting jersey. Cannot attack above the net but excels in digs.</p>
+      </div>
+      <div class="pos-card" data-pos="3">
+        <div class="pos-icon">💪</div>
+        <h3>Middle Blocker</h3>
+        <p>Tallest player on the team. Leads blocking efforts and attacks quick sets in the middle.</p>
+      </div>
+      <div class="pos-card" data-pos="4">
+        <div class="pos-icon">🎯</div>
+        <h3>Opposite Hitter</h3>
+        <p>Attacks from the right side, often the team's highest-scoring player and a key blocker.</p>
+      </div>
+      <div class="pos-card" data-pos="5">
+        <div class="pos-icon">🔄</div>
+        <h3>Defensive Specialist</h3>
+        <p>Substituted for weak back-row defenders, specialising in serve reception and digs.</p>
+      </div>
+    </div>
+
+    <div class="pos-detail" id="posDetail"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ RULES + QUIZ ═════════════════ -->
+<section id="rules">
+  <div class="text-col reveal">
+    <span class="section-tag">Official Rules</span>
+    <h2>The Laws of the Game</h2>
+    <p>
+      Volleyball is played by two teams of six on a court divided by a net.
+      Each team tries to send the ball over the net and ground it on the opponent's side,
+      while preventing the same from happening on their side.
+    </p>
+    <ul class="rules-list">
+      <li><span class="num">01</span><span>Each team is allowed up to 3 touches before returning the ball over the net.</span></li>
+      <li><span class="num">02</span><span>A match is best of 5 sets. Sets 1–4 are won at 25 points; set 5 at 15 points (must win by 2).</span></li>
+      <li><span class="num">03</span><span>Rally scoring: a point is scored on every play, regardless of which team served.</span></li>
+      <li><span class="num">04</span><span>Players rotate clockwise each time their team wins the serve back from the opponent.</span></li>
+      <li><span class="num">05</span><span>The ball must not touch the ground on your side, go out of bounds, or violate touch rules.</span></li>
+      <li><span class="num">06</span><span>Blocking does not count as one of the three touches; attackers cannot block their own spike.</span></li>
+    </ul>
+  </div>
+
+  <div class="reveal">
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <div class="quiz-title">QUICK QUIZ</div>
+        <div class="quiz-score">Score: <span id="scoreDisplay">0</span></div>
+      </div>
+      <div class="quiz-q" id="quizQ">Loading question…</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TECHNIQUES ═══════════════════ -->
+<div id="techniques">
+  <div class="inner">
+    <span class="section-tag reveal">Core Skills</span>
+    <h2 class="reveal">Master These Techniques</h2>
+    <div class="tech-grid reveal">
+      <div class="tech-card">
+        <div class="icon">🤜</div>
+        <h3>The Spike</h3>
+        <p>A powerful overhand attack hit at a sharp downward angle to overwhelm the opposition's defence.</p>
+      </div>
+      <div class="tech-card">
+        <div class="icon">🙌</div>
+        <h3>The Set</h3>
+        <p>A precise two-handed fingertip touch that positions the ball perfectly for an attacker's approach.</p>
+      </div>
+      <div class="tech-card">
+        <div class="icon">🦵</div>
+        <h3>The Dig</h3>
+        <p>A low, underarm pass used to receive a hard-driven ball and keep the rally alive from the back row.</p>
+      </div>
+      <div class="tech-card">
+        <div class="icon">🚧</div>
+        <h3>The Block</h3>
+        <p>Jumping at the net with arms extended to deflect or stop an opponent's attack before it crosses.</p>
+      </div>
+      <div class="tech-card">
+        <div class="icon">🎾</div>
+        <h3>The Serve</h3>
+        <p>Float serves, jump serves, and topspin serves — the first weapon in every rally and a scoring opportunity.</p>
+      </div>
+      <div class="tech-card">
+        <div class="icon">🤲</div>
+        <h3>Bump Pass</h3>
+        <p>Forearm platform passing — the foundation of receive and the first contact in most defensive plays.</p>
+      </div>
+      <div class="tech-card">
+        <div class="icon">🤫</div>
+        <h3>The Tip</h3>
+        <p>A soft, deceptive shot that places the ball just over the block into an unguarded part of the court.</p>
+      </div>
+      <div class="tech-card">
+        <div class="icon">🌊</div>
+        <h3>Roll Shot</h3>
+        <p>An off-speed attack with topspin that drops quickly behind a block, combining deception with control.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCORE COUNTER ════════════════ -->
+<section id="counter-section">
+  <span class="section-tag reveal">Interactive</span>
+  <h2 class="reveal">Keep Score</h2>
+  <p class="sub reveal">Track your team's points. First to 25 wins the set!</p>
+
+  <div class="counter-ring reveal">
+    <svg class="ring-svg" width="220" height="220" viewBox="0 0 220 220">
+      <circle class="ring-bg" cx="110" cy="110" r="90"/>
+      <circle class="ring-fill" id="ringFill" cx="110" cy="110" r="90"/>
+    </svg>
+    <div class="counter-display">
+      <div class="counter-num" id="countNum">0</div>
+      <div class="counter-label">Points</div>
+    </div>
+  </div>
+
+  <div class="counter-controls reveal">
+    <button class="ctrl-btn" onclick="changeScore(-1)" title="Minus 1">−</button>
+    <button class="ctrl-btn" onclick="changeScore(1)"  title="Plus 1">+</button>
+    <button class="reset-btn" onclick="resetScore()">Reset</button>
+  </div>
+  <div class="win-msg" id="winMsg"></div>
+</section>
+
+<!-- ═══════════════════ VOLLEYBALL 1v1 GAME ═════════════ -->
+<section id="game">
+  <span class="section-tag reveal">Game</span>
+  <h2 class="reveal">Real-Time 1v1 Volleyball</h2>
+  <div class="game-panel reveal volley-panel">
+    <div class="volley-header">
+      <p class="game-result" id="gameDescription">
+        Play a local match against the CPU. Use W / S to move and press Space to serve.
+      </p>
+      <div class="signal-actions">
+        <button class="reset-btn" id="cpuBtn" type="button" onclick="setCPU()">Play vs CPU</button>
+      </div>
+    </div>
+
+
+    <div class="volley-status">
+      <div class="score-pill">Host <span id="leftScore">0</span></div>
+      <div class="score-pill">Guest <span id="rightScore">0</span></div>
+      <div class="score-pill">Status <span id="connectionStatus">Disconnected</span></div>
+      <div class="score-pill">Side <span id="playerSide">None</span></div>
+    </div>
+
+    <div class="volley-court">
+      <canvas id="volleyCanvas" class="volley-canvas" width="900" height="506"></canvas>
+    </div>
+
+    <p class="game-copy">
+      Controls:
+      <strong>Host</strong> uses <kbd>W</kbd> / <kbd>S</kbd>,
+      <strong>Guest</strong> uses <kbd>↑</kbd> / <kbd>↓</kbd>,
+      and press <kbd>Space</kbd> to serve when your side is serving. The host authoritatively simulates the match state.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════════ -->
+<div class="full-divider"></div>
+<footer>
+  <div class="logo">SPIKE</div>
+  <p>A tribute to the greatest net sport on Earth · Est. 1895</p>
+</footer>
+
+<!-- ═══════════════════ SCRIPTS ══════════════════════ -->
+<script>
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── POSITIONS ── */
+  const posDetails = [
+    "Outside Hitters are the workhorses of the team — they lead in attack attempts, must excel in serve reception, and are relied upon in the most critical moments. Clubs recruit for consistent footwork, strong left-side approach, and mental resilience.",
+    "The Setter is the strategic brain. Great setters disguise their intentions until the last moment, keeping blockers guessing. They communicate constantly, adjusting the offence based on defensive tendencies they read in real time.",
+    "The Libero is unlimited in substitutions and wears a different jersey colour. They cannot serve in international play, block, or complete an overhand set from in front of the attack line. Their sole mission: keep the ball alive.",
+    "Middle Blockers must cover the entire net width on defence. Their quickset attacks — known as 'quicks' or '1-balls' — happen in under a second, making them nearly unblockable. Height and lateral speed are essential.",
+    "The Opposite Hitter attacks from the right, typically facing the opposing Outside Hitter's block. They are often a team's MVP in scoring and serve as a secondary setter in 6-2 systems, providing offensive flexibility.",
+    "The Defensive Specialist is brought in specifically for back-row rotations where a blocker's reception skills are poor. They practice serve-receive hundreds of times daily, mastering platform angle and footwork to perfection.",
+  ];
+
+  document.querySelectorAll('.pos-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const idx = parseInt(card.dataset.pos);
+      const detail = document.getElementById('posDetail');
+      const wasActive = card.classList.contains('active');
+      document.querySelectorAll('.pos-card').forEach(c => c.classList.remove('active'));
+      if (wasActive) {
+        detail.classList.remove('visible');
+        detail.textContent = '';
+      } else {
+        card.classList.add('active');
+        detail.textContent = posDetails[idx];
+        detail.classList.add('visible');
+      }
+    });
+  });
+
+  /* ── QUIZ ── */
+  const questions = [
+    { q: "How many touches is each team allowed before returning the ball?", opts: ["2","3","4","Unlimited"], ans: 1, exp: "Each team gets exactly 3 touches — typically a receive, set, and attack." },
+    { q: "At how many points is a regular set (sets 1–4) won?", opts: ["21","23","25","30"], ans: 2, exp: "Sets 1 through 4 are played to 25 points (win by 2). The deciding 5th set goes to 15." },
+    { q: "Which player wears a different-coloured jersey?", opts: ["Setter","Libero","Middle Blocker","Opposite Hitter"], ans: 1, exp: "The Libero wears a contrasting jersey to signal their special status and substitution rules." },
+    { q: "What does 'rally scoring' mean?", opts: ["Only the serving team scores","A point is scored every rally","First to 30 wins","Players rotate every 5 points"], ans: 1, exp: "Rally scoring means a point is awarded on every single play — no 'side-out only' scoring." },
+    { q: "Does a block count as one of the team's three allowed touches?", opts: ["Yes, always","No, never","Only if it goes out of bounds","Only in beach volleyball"], ans: 1, exp: "A block does NOT count as one of the three touches. The team still has three touches after a block." },
+    { q: "Which direction do players rotate?", opts: ["Counter-clockwise","Clockwise","No rotation in modern rules","Alternating each set"], ans: 1, exp: "Teams rotate clockwise each time they win the serve back from the opposition." },
+  ];
+
+  let currentQ = 0, score = 0;
+
+  function loadQuestion() {
+    const data = questions[currentQ];
+    document.getElementById('quizQ').textContent = `Q${currentQ+1}/${questions.length}: ${data.q}`;
+    document.getElementById('quizFeedback').textContent = '';
+    document.getElementById('nextBtn').classList.remove('visible');
+    const optDiv = document.getElementById('quizOptions');
+    optDiv.innerHTML = '';
+    data.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-btn';
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(i, data.ans, data.exp, btn);
+      optDiv.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(chosen, correct, explanation, clickedBtn) {
+    const btns = document.querySelectorAll('.quiz-btn');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === correct) b.classList.add('correct');
+    });
+    const feedback = document.getElementById('quizFeedback');
+    if (chosen === correct) {
+      score++;
+      document.getElementById('scoreDisplay').textContent = score;
+      clickedBtn.classList.add('correct');
+      feedback.textContent = `✓ Correct! ${explanation}`;
+    } else {
+      clickedBtn.classList.add('wrong');
+      feedback.textContent = `✗ Not quite. ${explanation}`;
+    }
+    if (currentQ < questions.length - 1) {
+      document.getElementById('nextBtn').classList.add('visible');
+    } else {
+      document.getElementById('nextBtn').textContent = 'See Results →';
+      document.getElementById('nextBtn').classList.add('visible');
+      document.getElementById('nextBtn').onclick = showResults;
+    }
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    loadQuestion();
+  }
+
+  function showResults() {
+    document.getElementById('quizQ').textContent = `Quiz complete! You scored ${score}/${questions.length}.`;
+    document.getElementById('quizOptions').innerHTML = '';
+    document.getElementById('quizFeedback').textContent = score >= 5 ? '🏐 Volleyball expert! Outstanding knowledge.' : score >= 3 ? '👍 Solid understanding — keep studying!' : '📚 Keep reading — you\'ll master the rules soon!';
+    document.getElementById('nextBtn').style.display = 'none';
+  }
+
+  loadQuestion();
+
+  /* ── SCORE COUNTER ── */
+  let score2 = 0;
+  const MAX = 25;
+  const ring = document.getElementById('ringFill');
+  const circumference = 2 * Math.PI * 90; // ≈ 565.5
+
+  function updateRing(val) {
+    const ratio = Math.min(val / MAX, 1);
+    const offset = circumference - ratio * circumference;
+    ring.style.strokeDashoffset = offset;
+    ring.style.stroke = val >= MAX ? 'var(--orange)' : 'var(--gold)';
+  }
+
+  function changeScore(delta) {
+    score2 = Math.max(0, Math.min(MAX, score2 + delta));
+    document.getElementById('countNum').textContent = score2;
+    updateRing(score2);
+    const win = document.getElementById('winMsg');
+    if (score2 >= MAX) {
+      win.textContent = '🏐 POINT WON — ROTATE!';
+    } else {
+      win.textContent = '';
+    }
+  }
+
+  function resetScore() {
+    score2 = 0;
+    document.getElementById('countNum').textContent = '0';
+    document.getElementById('winMsg').textContent = '';
+    updateRing(0);
+  }
+
+  updateRing(0);
+
+  /* ── VOLLEYBALL 1v1 NETWORK GAME ── */
+  let isHost = false;
+  let playerSide = null;
+  let connectionOpen = false;
+  let gameState = null;
+  let localInput = { up: false, down: false, serve: false };
+  let remoteInput = { up: false, down: false, serve: false };
+  let lastFrameTime = 0;
+  const paddleHeight = 120;
+  const paddleWidth = 16;
+  const ballRadius = 12;
+  const courtWidth = 900;
+  const courtHeight = 506;
+  const maxScore = 15;
+  
+  // CPU opponent state
+  let cpuEnabled = false;
+  let cpuSide = 'right';
+  let cpuServeCooldown = 0;
+
+  const playerSideLabel = document.getElementById('playerSide');
+  const leftScoreLabel = document.getElementById('leftScore');
+  const rightScoreLabel = document.getElementById('rightScore');
+  const gameDescription = document.getElementById('gameDescription');
+  const cpuBtn = document.getElementById('cpuBtn');
+  const canvas = document.getElementById('volleyCanvas');
+  const ctx = canvas.getContext('2d');
+
+  /* Multiplayer removed: Host/Guest functions are deprecated. */
+
+  function updateRoleUI() {
+    if (cpuEnabled) {
+      playerSideLabel.textContent = 'Player vs CPU';
+      gameDescription.textContent = connectionOpen ? 'Playing vs CPU — use your keys to move and press Space to serve.' : 'Playing against CPU. Press Space to serve when your side.';
+    } else {
+      playerSideLabel.textContent = playerSide ? (playerSide === 'left' ? 'Host' : 'Guest') : 'None';
+      gameDescription.textContent = connectionOpen ? 'Connected — use your keys to move and press Space to serve when it is your side.' : (playerSide ? `Selected ${playerSide === 'left' ? 'Host' : 'Guest'} mode.` : 'Choose Host or Join to begin.');
+    }
+  }
+
+  function setCPU() {
+    cpuEnabled = true;
+    isHost = true;
+    playerSide = 'left';
+    connectionOpen = true;
+    // signal panel removed; show basic instructions in game description
+    gameDescription.textContent = 'Playing vs CPU. Use W/S to move and Space to serve.';
+    cpuServeCooldown = 0.5 + Math.random() * 0.8;
+    updateRoleUI();
+    resetGameState();
+  }
+    updateRoleUI();
+
+  /* Multiplayer (WebRTC) code removed — CPU-only build */
+
+  function resetGameState() {
+    gameState = {
+      leftY: (courtHeight - paddleHeight) / 2,
+      rightY: (courtHeight - paddleHeight) / 2,
+      ballX: courtWidth / 2,
+      ballY: courtHeight / 2,
+      ballVX: 0,
+      ballVY: 0,
+      leftScore: 0,
+      rightScore: 0,
+      serving: 'left',
+      active: false
+    };
+    updateScoreLabels();
+    renderCourt();
+  }
+
+  function updateScoreLabels() {
+    leftScoreLabel.textContent = gameState.leftScore;
+    rightScoreLabel.textContent = gameState.rightScore;
+  }
+
+  function startBall(side) {
+    gameState.active = true;
+    gameState.ballY = courtHeight / 2;
+    gameState.ballX = side === 'left' ? paddleWidth + ballRadius + 6 : courtWidth - paddleWidth - ballRadius - 6;
+    gameState.ballVX = side === 'left' ? 360 : -360;
+    gameState.ballVY = 0;
+    gameDescription.textContent = `Serving from ${side === 'left' ? 'Host' : 'Guest'} side.`;
+  }
+
+  function updateHost(dt) {
+    if (!gameState) resetGameState();
+    const speed = 320;
+    // CPU AI: control the remote (right) paddle when enabled
+    if (cpuEnabled) {
+      // simple predictive follow with some noise
+      const target = gameState.ballY - paddleHeight / 2;
+      const distanceFactor = Math.max(0.2, Math.abs(gameState.ballX - courtWidth / 2) / (courtWidth / 2));
+      const noise = Math.sin(Date.now() / 400) * 20 * (1 - distanceFactor);
+      const desired = target + noise;
+      if (desired < gameState.rightY + 8) { remoteInput.up = true; remoteInput.down = false; }
+      else if (desired > gameState.rightY + paddleHeight - 8) { remoteInput.down = true; remoteInput.up = false; }
+      else { remoteInput.up = false; remoteInput.down = false; }
+
+      // automatic serve when CPU is serving
+      if (!gameState.active && gameState.serving === cpuSide) {
+        cpuServeCooldown -= dt;
+        if (cpuServeCooldown <= 0) {
+          remoteInput.serve = true;
+          cpuServeCooldown = 1.0 + Math.random() * 0.8;
+        }
+      }
+    }
+    if (localInput.up) gameState.leftY = Math.max(0, gameState.leftY - speed * dt);
+    if (localInput.down) gameState.leftY = Math.min(courtHeight - paddleHeight, gameState.leftY + speed * dt);
+    // apply remote input normally
+    if (remoteInput.up) gameState.rightY = Math.max(0, gameState.rightY - speed * dt);
+    if (remoteInput.down) gameState.rightY = Math.min(courtHeight - paddleHeight, gameState.rightY + speed * dt);
+    // if CPU is enabled, also nudge the paddle directly towards the desired position
+    if (cpuEnabled) {
+      // desired computed earlier — recompute minimally here for direct movement
+      const desired = gameState.ballY - paddleHeight / 2;
+      if (Math.abs(desired - gameState.rightY) > 4) {
+        const dir = desired < gameState.rightY ? -1 : 1;
+        gameState.rightY = Math.max(0, Math.min(courtHeight - paddleHeight, gameState.rightY + dir * speed * dt * 0.9));
+      }
+    }
+
+    if (!gameState.active) {
+      if (localInput.serve && gameState.serving === 'left') {
+        startBall('left');
+        localInput.serve = false;
+      }
+      if (remoteInput.serve && gameState.serving === 'right') {
+        startBall('right');
+        remoteInput.serve = false;
+      }
+    }
+
+    if (gameState.active) {
+      // continuous collision detection to avoid tunneling through paddles
+      const prevX = gameState.ballX;
+      const prevY = gameState.ballY;
+      gameState.ballX += gameState.ballVX * dt;
+      gameState.ballY += gameState.ballVY * dt;
+      // bounce off top/bottom
+      if (gameState.ballY <= ballRadius) {
+        gameState.ballY = ballRadius;
+        gameState.ballVY *= -1;
+      } else if (gameState.ballY >= courtHeight - ballRadius) {
+        gameState.ballY = courtHeight - ballRadius;
+        gameState.ballVY *= -1;
+      }
+
+      // paddle plane centers for collision (center of ball crossing these x positions)
+      const leftPaddleRight = 20 + paddleWidth; // right edge of left paddle
+      const rightPaddleLeft = courtWidth - 20 - paddleWidth; // left edge of right paddle
+      const leftPlane = leftPaddleRight + ballRadius; // ball center x at collision with left paddle
+      const rightPlane = rightPaddleLeft - ballRadius; // ball center x at collision with right paddle
+
+      // check left paddle crossing
+      if (gameState.ballVX < 0 && prevX > leftPlane && gameState.ballX <= leftPlane) {
+        const t = (leftPlane - prevX) / (gameState.ballX - prevX || 1e-6);
+        const crossY = prevY + (gameState.ballY - prevY) * t;
+        if (crossY >= gameState.leftY && crossY <= gameState.leftY + paddleHeight) {
+          // reflect at collision point
+          gameState.ballX = leftPlane;
+          gameState.ballVX *= -1.05;
+          gameState.ballVY += (crossY - (gameState.leftY + paddleHeight / 2)) * 0.8;
+        }
+      }
+
+      // check right paddle crossing
+      if (gameState.ballVX > 0 && prevX < rightPlane && gameState.ballX >= rightPlane) {
+        const t = (rightPlane - prevX) / (gameState.ballX - prevX || 1e-6);
+        const crossY = prevY + (gameState.ballY - prevY) * t;
+        if (crossY >= gameState.rightY && crossY <= gameState.rightY + paddleHeight) {
+          gameState.ballX = rightPlane;
+          gameState.ballVX *= -1.05;
+          gameState.ballVY += (crossY - (gameState.rightY + paddleHeight / 2)) * 0.8;
+        }
+      }
+      if (gameState.ballX < 0) {
+        gameState.rightScore += 1;
+        gameState.serving = 'right';
+        gameState.active = false;
+        gameState.ballVX = 0;
+        gameState.ballVY = 0;
+        gameState.ballX = courtWidth / 2;
+        gameState.ballY = courtHeight / 2;
+        gameDescription.textContent = 'Guest scores! Press Space to serve.';
+      }
+      if (gameState.ballX > courtWidth) {
+        gameState.leftScore += 1;
+        gameState.serving = 'left';
+        gameState.active = false;
+        gameState.ballVX = 0;
+        gameState.ballVY = 0;
+        gameState.ballX = courtWidth / 2;
+        gameState.ballY = courtHeight / 2;
+        gameDescription.textContent = 'Host scores! Press Space to serve.';
+      }
+      if (gameState.leftScore >= maxScore || gameState.rightScore >= maxScore) {
+        gameState.active = false;
+        gameDescription.textContent = gameState.leftScore > gameState.rightScore ? 'Host wins the match!' : 'Guest wins the match!';
+      }
+    }
+
+    updateScoreLabels();
+  }
+
+  function updateGuest(dt) {
+    if (!gameState) return;
+    const speed = 320;
+    if (localInput.up) gameState.rightY = Math.max(0, gameState.rightY - speed * dt);
+    if (localInput.down) gameState.rightY = Math.min(courtHeight - paddleHeight, gameState.rightY + speed * dt);
+    renderCourt();
+  }
+
+  function renderCourt() {
+    ctx.clearRect(0, 0, courtWidth, courtHeight);
+    ctx.fillStyle = 'rgba(13,27,46,.96)';
+    ctx.fillRect(0, 0, courtWidth, courtHeight);
+    ctx.fillStyle = 'rgba(255,255,255,.08)';
+    ctx.fillRect(0, courtHeight * 0.1, courtWidth, courtHeight * 0.8);
+    ctx.fillStyle = 'rgba(255,255,255,.12)';
+    ctx.fillRect(courtWidth / 2 - 1, 24, 2, courtHeight - 48);
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.fillRect(courtWidth / 2 - 4, courtHeight * 0.25, 8, courtHeight * 0.5);
+    ctx.fillStyle = '#e8a020';
+    ctx.fillRect(0, 0, courtWidth, 4);
+    ctx.fillRect(0, courtHeight - 4, courtWidth, 4);
+    ctx.fillStyle = '#fdf8f2';
+    ctx.fillRect(20, gameState.leftY, paddleWidth, paddleHeight);
+    ctx.fillRect(courtWidth - 20 - paddleWidth, gameState.rightY, paddleWidth, paddleHeight);
+    ctx.beginPath();
+    ctx.fillStyle = '#ffffff';
+    ctx.arc(gameState.ballX, gameState.ballY, ballRadius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '18px var(--font-body)';
+    ctx.fillText('Host (W/S)', 24, 30);
+    ctx.fillText('Guest (↑/↓)', courtWidth - 160, 30);
+  }
+
+  function gameLoop(timestamp) {
+    if (!lastFrameTime) lastFrameTime = timestamp;
+    const dt = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = timestamp;
+    if (isHost) {
+      updateHost(dt);
+      renderCourt();
+    } else {
+      updateGuest(dt);
+    }
+    requestAnimationFrame(gameLoop);
+  }
+
+  function handleKeyDown(event) {
+    if (!playerSide) return;
+    if (event.repeat) return;
+    if (playerSide === 'left' && !isHost) return;
+    if (playerSide === 'right' && isHost) return;
+    if (event.key === 'w' || event.key === 'W') {
+      localInput.up = true;
+    }
+    if (event.key === 's' || event.key === 'S') {
+      localInput.down = true;
+    }
+    if (event.key === 'ArrowUp') {
+      localInput.up = true;
+    }
+    if (event.key === 'ArrowDown') {
+      localInput.down = true;
+    }
+    if (event.key === ' ') {
+      event.preventDefault();
+      if (gameState && !gameState.active && gameState.serving === playerSide) {
+        localInput.serve = true;
+      }
+    }
+  }
+
+  function handleKeyUp(event) {
+    if (!playerSide) return;
+    if (event.key === 'w' || event.key === 'W' || event.key === 'ArrowUp') {
+      localInput.up = false;
+    }
+    if (event.key === 's' || event.key === 'S' || event.key === 'ArrowDown') {
+      localInput.down = false;
+    }
+  }
+
+  window.addEventListener('keydown', handleKeyDown);
+  window.addEventListener('keyup', handleKeyUp);
+  // start in CPU-only mode
+  setCPU();
+  requestAnimationFrame(gameLoop);
+</script>
+</body>
+</html>
